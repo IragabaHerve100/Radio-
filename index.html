@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RwaRadio - Listen to Rwanda's Radios</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="manifest.json">
+
+
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        <i class="fas fa-radio"></i>
+        <h1>RwaRadio</h1>
+    </div>
+
+    <div class="header-actions">
+
+        <button id="installBtn" style="display:none;">
+            <i class="fas fa-download"></i>
+            Install
+        </button>
+
+        <button id="themeBtn">
+            <i class="fas fa-moon"></i>
+        </button>
+
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <h2>Listen to Rwanda's Radio Stations</h2>
+
+    <p>
+        Enjoy your favorite radio stations from one place.
+        Search, play and save your favorites.
+    </p>
+
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input
+        type="text"
+        id="search"
+        placeholder="Search radio station...">
+    </div>
+
+</section>
+
+<section class="now-playing">
+
+    <h3>Now Playing</h3>
+
+    <div class="current">
+
+        <div class="radio-image">
+            <i class="fas fa-broadcast-tower"></i>
+        </div>
+
+        <div class="details">
+            <h4 id="currentName">
+                No station selected
+            </h4>
+
+            <p id="currentCategory">
+                Select a station to start listening
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="section-title">
+        Available Stations
+    </h2>
+
+    <div id="stations" class="stations-grid">
+
+    </div>
+
+</section>
+
+<div class="player">
+
+    <div class="player-info">
+
+        <h4 id="playerTitle">
+            No radio playing
+        </h4>
+
+        <button id="favoriteBtn">
+            <i class="far fa-heart"></i>
+        </button>
+
+    </div>
+
+
+    <audio id="audioPlayer" controls></audio>
+
+</div>
+
+<footer>
+
+    <p>
+        © 2026 RwaRadio
+        <br>
+        Built with HTML, CSS & JavaScript
+    </p>
+
+</footer>
+
+<script src="main.js"></script>
+
+<script src="app.js"></script>
+
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    navigator.serviceWorker.register("service-worker.js")
+    .then(()=>{
+        console.log("RwaRadio App Ready");
+    });
+
+}
+
+</script>
+</body>
+</html>
